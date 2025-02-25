@@ -14,17 +14,38 @@ body {
 /* ---- Header et Nav ---- */
 
 header {
-    background-image: url('fitness.jpg'); 
+    position: relative;
+    background-image: url('assets/fitness.jpg'); 
     background-size: cover;
     background-position: center;
     color: rgb(248, 245, 245);
     padding: 60px;
     text-align: center;
-    backdrop-filter: blur(3px);
 }
 
+/* Ajout d'un pseudo-élément pour le flou */
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: inherit; /* Hérite de l'image de fond du header */
+    background-size: cover;
+    background-position: center;
+    filter: blur(4px); /* Applique le flou */
+    z-index: 0; /* Place l'élément en arrière-plan */
+}
 
-nav{
+/* Assure que le contenu (texte et navigation) reste au-dessus du flou */
+header h1,
+header nav {
+    position: relative;
+    z-index: 1; /* Place le contenu au-dessus du flou */
+}
+
+nav {
     margin-top: 30px;
 }
 
@@ -33,21 +54,40 @@ h1 {
     color: #92b300;
 }
 
+nav ul {
+    display: flex;
+    gap: 25px; 
+}
+
 nav ul li {
     display: inline;
-    margin: 0 15px;
 }
 
 nav ul li a {
     color: rgb(251, 247, 247);
-    text-decoration: solid;
     font-weight: bold;
-    
+    font-size: 1.2rem; 
 }
 
+/* Effet au survol des liens */
 nav ul li a:hover {
-    text-decoration: underline;
+    color: #ffcc00; /* Changement de couleur au survol */
 }
+
+/* Ajout d'une bordure animée pour les liens */
+nav ul li a::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: #ffcc00;
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after {
+    width: 100%; 
+}
+
 
 /* ----- Section Principale ----- */
 main {
@@ -59,38 +99,116 @@ main {
     border-radius: 8px;
 }
 
-/* ----- Sections ----- */
-section {
+/* ----- Section Présentation ----- */
+.presentation {
+    text-align: center;
+    padding: 15px 20px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    margin-bottom: 40px;
+}
+
+.presentation h2 {
+    font-size: 2.5rem;
+    color: #222;
     margin-bottom: 20px;
-    padding: 15px;
 }
 
-h2 {
+.presentation p {
+    font-size: 1.1rem;
+    color: #555;
+    max-width: 800px;
+    margin: 0 auto 20px;
+}
+
+.presentation .btn {
+    background: #007BFF;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+/* ----- Section Articles Récents ----- */
+
+.articles-recents {
+    margin-bottom: 40px;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.articles-recents h2 {
+    text-align: center;
+    font-size: 2.5rem;
     color: #222;
-    margin-bottom: 10px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
-/* ----- Articles ----- */
-article {
-    padding: 15px;
-    border-bottom: 1px solid #ddd;
+.articles-container {
+    display: flex;
+    gap: 20px;
+    justify-content: space-around;
+    flex-wrap: wrap;  /* indique si les éléments flexibles sont contraints à être disposés sur une seule ligne ou s'ils peuvent être affichés sur plusieurs lignes avec un retour automatique */
 }
 
-article h3 {
+.articles-container article {
+    background: rgb(228, 218, 218);
+    border-radius: 8px;
+    overflow: hidden;  /*le contenu qui dépasse est masqué*/
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+}
+
+.articles-container article:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 1);
+}
+
+.articles-container article img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px 8px 0 0;
+}
+
+.article-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.articles-container article h3 {
+    font-size: 1.5rem;
     color: #222;
+    margin-bottom: 15px;
 }
 
-article a {
+.articles-container article p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.articles-container article .btn {
     display: inline-block;
-    margin-top: 10px;
-    padding: 5px 10px;
+    padding: 10px 20px;
     background: #007BFF;
     color: white;
     border-radius: 5px;
+    text-align: center;
+    transition: background 0.3s ease;
+    align-self: flex-start;
 }
 
-article a:hover {
-    background: #0056b3;
+.articles-container article .btn:hover {
+    background: #b32a00;
 }
 
 /* Aside */
@@ -118,9 +236,7 @@ aside ul li a {
     color: #007BFF;
 }
 
-aside ul li a:hover {
-    text-decoration: underline;
-}
+
 
 /* ----- Footer ----- */
 footer {
@@ -168,8 +284,9 @@ footer {
 
 .btn {
     display: inline-block;
+    margin-top: 10px;
     padding: 10px 15px;
-    background: #007BFF;
+    background: #4a97e9;
     color: white;
     text-decoration: none;
     border-radius: 5px;
@@ -188,6 +305,13 @@ footer {
     max-width: 600px;
     border-radius: 8px;
     margin-top: 15px;
+}
+
+.programme-intro p {
+    font-size: 1.1rem;
+    color: #555;
+    max-width: 800px;
+    margin: 0 auto 20px;
 }
 
 /* ----- Styles pour les tableaux ----- */
@@ -218,5 +342,52 @@ th {
 td {
     color: #333;
 }
+
+
+
+
+/* ----- Section Introduction ----- */
+.nutrition-intro {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.nutrition-image img {
+    display:inline;
+    width: 200px;
+    height: 180px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+/* ----- Sections Nutrition ----- */
+.nutrition-section {
+    margin: 20px auto;
+    width: 90%;
+    max-width: 800px;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.nutrition-section h2 {
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.nutrition-section ul {
+    margin-left: 20px;
+    list-style: disc;
+    color: #c85252;
+}
+
+/* ----- Tableau Nutrition ----- */
+.nutrition-table {
+    margin: 20px auto;
+    width: 90%;
+    max-width: 800px;
+}
+
 
 
