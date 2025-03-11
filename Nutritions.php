@@ -12,12 +12,12 @@
         <h1>Nutrition et Compléments</h1>
         <nav>
             <ul>
-                <li><a href="index.html">Accueil</a></li>
+                <li><a href="index.php">Accueil</a></li>
                 <li><a href="Programme.html">Programmes d’Entraînement</a></li>
-                <li><a href="Nutritions.html">Nutrition et Compléments</a></li>
+                <li><a href="Nutritions.php">Nutrition et Compléments</a></li>
                 <li><a href="Perf_science.html">Performance et Science</a></li>
-                <li><a href="Calculateur.html">Calculateur de Performance & Conseils</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="Calculateur.php">Calculateur de Performance & Conseils</a></li>
+                <li><a href="contact.php">Contact</a></li>
             </ul>
         </nav>
     </header>
@@ -34,6 +34,13 @@
                 <img src="assets/nutrition3.jpg" alt="Alimentation sportive">
                 <img src="assets/nutrition4.jpg" alt="Alimentation sportive">
             </div>
+        </section>
+
+         <!-- Section Recettes dans la page Nutrition -->
+         <section class="nutrition-recettes">
+            <h2>Découvrez nos recettes adaptées à vos objectifs</h2>
+            <p>Optimisez votre alimentation avec des recettes équilibrées et adaptées à la prise de masse ou à la perte de poids.</p>
+            <a href="Recette.php" class="btn">Voir les Recettes</a>
         </section>
 
         <!-- Section Prise de Masse -->
@@ -66,6 +73,7 @@
                 <li>Hydratation : Boire 2-3L d'eau par jour, optimiser les électrolytes.</li>
             </ul>
         </section>
+
 
         <!-- Tableau des macronutriments -->
         <section class="nutrition-table">
@@ -102,6 +110,7 @@
                 </tbody>
             </table>
         </section>
+        
 
     </main>
 

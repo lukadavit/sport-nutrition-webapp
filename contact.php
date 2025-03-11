@@ -12,12 +12,12 @@
         <h1>Contactez-nous</h1>
         <nav>
             <ul>
-                <li><a href="index.html">Accueil</a></li>
+                <li><a href="index.php">Accueil</a></li>
                 <li><a href="Programme.html">Programmes d’Entraînement</a></li>
-                <li><a href="Nutritions.html">Nutrition et Compléments</a></li>
+                <li><a href="Nutritions.php">Nutrition et Compléments</a></li>
                 <li><a href="Perf_science.html">Performance et Science</a></li>
-                <li><a href="Calculateur.html">Calculateur de Performance & Conseils</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="Calculateur.php">Calculateur de Performance & Conseils</a></li>
+                <li><a href="contact.php">Contact</a></li>
             </ul>
         </nav>
     </header>

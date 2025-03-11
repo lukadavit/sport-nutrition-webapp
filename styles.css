@@ -364,6 +364,27 @@ td {
     color: #c85252;
 }
 
+/* ----- Section Recettes ----- */
+
+.nutrition-recettes {
+    text-align: center;
+    margin: 40px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nutrition-recettes h2 {
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.nutrition-recettes p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
 /* ----- Tableau Nutrition ----- */
 .nutrition-table {
     margin: 20px auto;
