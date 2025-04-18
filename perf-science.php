@@ -1,35 +1,30 @@
+<?php
+require_once 'php/session.php';
+require_once 'assets/locales/trad.php';
+?>
+
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $_COOKIE['lang'] ?? 'fr' ?>">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Performance & Science</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Performance & Science</title>
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-    <header>
-        <h1>Performance & Science</h1>
-        <nav>
-            <ul>
-                <li><a href="index.php">Accueil</a></li>
-                <li><a href="Programme.html">Programmes d’Entraînement</a></li>
-                <li><a href="Nutritions.php">Nutrition et Compléments</a></li>
-                <li><a href="Perf_science.html">Performance et Science</a></li>
-                <li><a href="Calculateur.php">Calculateur de Performance & Conseils</a></li>
-                <li><a href="contact.php">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+<header>
+  <h1>Sport et Sciences</h1>
+  <?php include_once 'assets/php/navbar.php'; ?>
+</header>
 
-    <main>
-
-        <!-- Introduction à la Performance et Science -->
-        <section class="perf-intro">
+<main>
+  <!-- Introduction à la Performance et Science -->
+  <section class="perf-intro">
             <h2>Améliorez vos performances grâce à la science</h2>
             <p>Comprendre les principes scientifiques derrière la performance sportive permet d'optimiser l'entraînement et la récupération.</p>
             <div class="perf-image">
-                <img src="assets/performance.jpg" alt="Science et performance sportive">
+                <img src="assets/img/performance.jpg" alt="Science et performance sportive">
             </div>
         </section>
 
@@ -101,12 +96,11 @@
                 </tbody>
             </table>
         </section>
+</main>
 
-    </main>
-
-    <footer>
-        <p>&copy; 2025 DAVITADZE. Tous droits réservés.</p>
-    </footer>
+<footer>
+  <p>&copy; 2025 DAVITADZE. Tous droits réservés.</p>
+</footer>
 
 </body>
 </html>

@@ -1,67 +1,66 @@
+<?php
+require_once 'php/session.php';
+require_once 'assets/locales/trad.php';
+?>
+
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $_COOKIE['lang'] ?? 'fr' ?>">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculateur de Performance & Conseils</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><?= $t['calculator']['title'] ?></title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/form.js" defer></script>
 </head>
+
 <body>
 
-    <header>
-        <h1>Calculateur de Performance & Conseils</h1>
-        <nav>
-            <ul>
-                <li><a href="index.php">Accueil</a></li>
-                <li><a href="Programme.html">Programmes d’Entraînement</a></li>
-                <li><a href="Nutritions.php">Nutrition et Compléments</a></li>
-                <li><a href="Perf_science.html">Performance et Science</a></li>
-                <li><a href="Calculateur.php">Calculateur de Performance & Conseils</a></li>
-                <li><a href="contact.php">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+  <header>
+    <h1>Sport et Sciences</h1>
+    <?php include_once 'assets/php/navbar.php'; ?>
+  </header>
 
-    <main>
+  <main>
+    <section class="calculateur-intro">
+      <h2><?= $t['calculator']['intro_title'] ?></h2>
+      <p><?= $t['calculator']['intro_text'] ?></p>
+    </section>
 
-        <section class="calculateur-intro">
-            <h2>Évaluez votre condition physique</h2>
-            <p>Renseignez vos informations et obtenez des conseils adaptés à votre objectif.</p>
-        </section>
+    <section class="calculateur-form">
+      <form action="" method="get">
+        <label for="poids"><?= $t['calculator']['weight'] ?></label>
+        <input type="number" name="poids" id="poids" required>
 
-        <!-- Formulaire de calcul -->
-        <section class="calculateur-form">
-            <h2>Entrez vos informations</h2>
-            <form id="formulaireCalcul">
-                <label for="taille">Taille (cm) :</label>
-                <input type="number" id="taille" name="taille" required>
+        <label for="taille"><?= $t['calculator']['height'] ?></label>
+        <input type="number" name="taille" id="taille" required>
 
-                <label for="poids">Poids (kg) :</label>
-                <input type="number" id="poids" name="poids" required>
+        <label for="age"><?= $t['calculator']['age'] ?></label>
+        <input type="number" name="age" id="age" required>
 
-                <label for="objectif">Objectif :</label>
-                <select id="objectif" name="objectif">
-                    <option value="prise_masse">Prise de masse</option>
-                    <option value="perte_poids">Perte de poids</option>
-                    <option value="force">Augmenter la force</option>
-                    <option value="endurance">Améliorer l’endurance</option>
-                </select>
+        <label for="sexe"><?= $t['calculator']['gender'] ?></label>
+        <select name="sexe" id="sexe">
+          <option value="homme"><?= $t['calculator']['male'] ?></option>
+          <option value="femme"><?= $t['calculator']['female'] ?></option>
+        </select>
 
-                <button type="submit">Calculer</button>
-            </form>
-        </section>
+        <button type="submit" class="btn"><?= $t['calculator']['submit'] ?></button>
+      </form>
 
-        <!-- Section Résultat -->
-        <section id="resultat" class="calculateur-result" style="display:none;">
-            <h2>Résultats et Conseils</h2>
-            <p id="conseil"></p>
-        </section>
+      <?php if (isset($_GET['poids'], $_GET['taille'])): ?>
+        <?php
+        $taille_m = $_GET['taille'] / 100;
+        $imc = round($_GET['poids'] / ($taille_m * $taille_m), 1);
+        ?>
+        <p class="calculateur-result"><?= $t['calculator']['result'] ?> <strong><?= $imc ?></strong></p>
+      <?php endif; ?>
+    </section>
+  </main>
 
-    </main>
-
-    <footer>
-        <p>&copy; 2025 DAVITADZE. Tous droits réservés.</p>
-    </footer>
+  <footer>
+    <p>&copy; 2025 DAVITADZE. Tous droits réservés.</p>
+  </footer>
 
 </body>
+
 </html>

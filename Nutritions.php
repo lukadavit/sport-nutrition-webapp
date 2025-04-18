@@ -1,46 +1,41 @@
+<?php
+require_once 'php/session.php';
+require_once 'assets/locales/trad.php';
+?>
+
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= $_COOKIE['lang'] ?? 'fr' ?>">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nutrition et Compléments</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutrition & Compléments</title>
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-    <header>
-        <h1>Nutrition et Compléments</h1>
-        <nav>
-            <ul>
-                <li><a href="index.php">Accueil</a></li>
-                <li><a href="Programme.html">Programmes d’Entraînement</a></li>
-                <li><a href="Nutritions.php">Nutrition et Compléments</a></li>
-                <li><a href="Perf_science.html">Performance et Science</a></li>
-                <li><a href="Calculateur.php">Calculateur de Performance & Conseils</a></li>
-                <li><a href="contact.php">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+<header>
+  <h1>Sport et Sciences</h1>
+  <?php include_once 'assets/php/navbar.php'; ?>
+</header>
 
-    <main>
-
-        <!-- Introduction à la nutrition -->
-        <section class="nutrition-intro">
+<main>
+  <!-- Introduction à la nutrition -->
+  <section class="nutrition-intro">
             <h2>Optimisez votre alimentation pour de meilleures performances</h2>
             <p>La nutrition joue un rôle clé dans l'amélioration des performances sportives et la récupération musculaire. Voici des conseils adaptés à vos objectifs.</p>
             <div class="nutrition-image">
-                <img src="assets/nutrition1.jpg" alt="Alimentation sportive">
-                <img src="assets/nutrition2.jpg" alt="Alimentation sportive">
-                <img src="assets/nutrition3.jpg" alt="Alimentation sportive">
-                <img src="assets/nutrition4.jpg" alt="Alimentation sportive">
+                <img src="assets/img/nutrition1.jpg" alt="Alimentation sportive">
+                <img src="assets/img/nutrition2.jpg" alt="Alimentation sportive">
+                <img src="assets/img/nutrition3.jpg" alt="Alimentation sportive">
+                <img src="assets/img/nutrition4.jpg" alt="Alimentation sportive">
             </div>
         </section>
 
          <!-- Section Recettes dans la page Nutrition -->
          <section class="nutrition-recettes">
-            <h2>Découvrez nos recettes adaptées à vos objectifs</h2>
+            <h2>Besoin d'inspiration ? Découvrez nos recettes adaptées à vos objectifs</h2>
             <p>Optimisez votre alimentation avec des recettes équilibrées et adaptées à la prise de masse ou à la perte de poids.</p>
-            <a href="Recette.php" class="btn">Voir les Recettes</a>
+            <a href="recette.php" class="btn">Voir les Recettes</a>
         </section>
 
         <!-- Section Prise de Masse -->
@@ -110,13 +105,12 @@
                 </tbody>
             </table>
         </section>
-        
 
-    </main>
+</main>
 
-    <footer>
-        <p>&copy; 2025 DAVITADZE. Tous droits réservés.</p>
-    </footer>
+<footer>
+  <p>&copy; 2025 DAVITADZE. Tous droits réservés.</p>
+</footer>
 
 </body>
 </html>
