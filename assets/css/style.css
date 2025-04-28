@@ -358,8 +358,6 @@ td {
 }
 
 
-
-
 /* ----- Section Introduction ----- */
 .nutrition-intro {
     text-align: center;
@@ -423,10 +421,6 @@ td {
     width: 90%;
     max-width: 800px;
 }
-
-
-
-
 
 /* ----- Calculateur / Introduction ----- */
 .calculateur-intro {
@@ -504,10 +498,6 @@ td {
     color: #333;
   }
   
-
-
-
-
 /* ----- Contact ----- */
 .contact {
     max-width: 600px;
@@ -653,7 +643,7 @@ td {
 }
 
 #recette-container img {
-  max-width: 100%;
+  width: 60%;
   height: auto;
   border-radius: 6px;
   margin-bottom: 20px;
