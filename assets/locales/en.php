@@ -10,6 +10,7 @@ $t = [
         'calculator' => 'Calculator',
         'contact' => 'Contact',
         'login' => 'Login',
+        'register' => 'Sign up',
         'logout' => 'Logout',
         'admin' => 'Admin'
     ],
