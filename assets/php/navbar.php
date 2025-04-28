@@ -17,6 +17,7 @@ require_once __DIR__ . '/../../php/session.php';
             <li><a href="/admin.php"><?= $t['nav']['admin'] ?></a></li>
         <?php else: ?>
             <li><a href="/login.php"><?= $t['nav']['login'] ?></a></li>
+            <li><a href="/register.php"><?= $t['nav']['register'] ?></a></li>
         <?php endif; ?>
         <li>
             <a href="/lang.php?lang=fr">🇫🇷</a>
