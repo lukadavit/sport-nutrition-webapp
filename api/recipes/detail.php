@@ -1,16 +1,19 @@
 <?php
-require_once __DIR__ . '/../../php/Recipe.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/assets/php/Recipe.php';
 
 $recipe = new Recipe();
 
 $id = $_GET['id'] ?? null;
 
+header('Content-Type: application/json');
+
 if ($id === null) {
-    http_response_code(400);
-    echo json_encode(['error' => 'ID manquant']);
+    // Aucun ID fourni → retourner toutes les recettes
+    echo json_encode($recipe->getAll());
     exit();
 }
 
+// Un ID est donné → retourner une seule recette
 $data = $recipe->get($id);
 
 if (!$data) {
@@ -19,5 +22,4 @@ if (!$data) {
     exit();
 }
 
-header('Content-Type: application/json');
 echo json_encode($data);
