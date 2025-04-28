@@ -22,6 +22,12 @@ require_once 'assets/locales/trad.php';
 <main>
   <section class="register">
     <h1><?= $t['register']['heading'] ?? 'Créer un compte' ?></h1>
+
+    <!-- Message d'erreur si email existe déjà -->
+    <?php if (isset($_GET['error']) && $_GET['error'] === 'exists'): ?>
+      <p class="error">Cet email est déjà utilisé. Veuillez en choisir un autre.</p>
+    <?php endif; ?>
+
     <form action="php/signIn.php" method="post">
       <label for="email"><?= $t['register']['email'] ?? 'Email' ?></label>
       <input type="email" name="email" id="email" required>
