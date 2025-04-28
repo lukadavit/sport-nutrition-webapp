@@ -35,7 +35,7 @@ require_once 'assets/locales/trad.php';
          <section class="nutrition-recettes">
             <h2>Besoin d'inspiration ? Découvrez nos recettes adaptées à vos objectifs</h2>
             <p>Optimisez votre alimentation avec des recettes équilibrées et adaptées à la prise de masse ou à la perte de poids.</p>
-            <a href="recette.php" class="btn">Voir les Recettes</a>
+            <a href="/recette.php" class="btn">Voir les Recettes</a>
         </section>
 
         <!-- Section Prise de Masse -->

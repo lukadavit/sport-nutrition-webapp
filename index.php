@@ -65,18 +65,6 @@ require_once 'assets/locales/trad.php';
             </div>
         </section>
 
-        <section class="articles-recents">
-            <h2>Projets Sport & Sciences</h2>
-            <div id="project-list" class="articles-container"></div>
-
-            <div style="text-align: center; margin-top: 20px;">
-                <button id="load-more" class="btn">Voir plus de projets</button>
-            </div>
-        </section>
-
-        <script type="module" src="/assets/js/loadProjects.js"></script>
-
-
         <aside>
             <h2>Prêt à transformer votre performance ?</h2>
             <p>
