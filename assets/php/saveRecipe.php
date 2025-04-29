@@ -18,6 +18,6 @@ if (strlen($title) > 100 || $title === '' || $description === '') {
 $thumbnail = $recipe->saveImg();
 $id = $recipe->save($title, $description, $thumbnail);
 
-header("Location: /recette.php?id=$id");
+header("Location: /recette.php");
 exit();
 
