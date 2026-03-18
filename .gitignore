@@ -1,0 +1,16 @@
+# SQLite database
+*.sqlite
+*.db
+
+# User-uploaded images
+assets/img/save/*
+!assets/img/save/default.jpg
+
+# Environment
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
